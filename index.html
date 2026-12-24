@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09243b">
+  <title>Mangal Sir's Christmas Hill Ride</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">A festive hill-climbing adventure</p>
+        <h1>🎄 Mangal Sir's Christmas Hill Ride</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="ride-mode" class="ride-mode" type="button" aria-pressed="true">Ride: Sleigh</button>
+        <button id="restart" class="restart" type="button">↻ Restart</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Game information">
+      <div class="stat"><span>🎁 Gifts</span><strong id="gifts">0</strong></div>
+      <div class="stat"><span>🪙 Coins</span><strong id="coins">0</strong></div>
+      <div class="stat"><span>⛽ Fuel</span><strong id="fuel">100%</strong></div>
+      <div class="stat"><span>🏁 Speed</span><strong id="speed">0 km/h</strong></div>
+      <div class="stat"><span>📏 Distance</span><strong id="distance">0 m</strong></div>
+    </section>
+
+    <div class="canvas-wrap">
+      <canvas id="game" width="960" height="540" aria-label="Mangal Sir's Christmas hill ride game scene"></canvas>
+      <button id="pause" class="pause-button" type="button" aria-label="Pause ride" aria-pressed="false">Ⅱ</button>
+      <div id="message" class="message" aria-live="polite" aria-atomic="true">
+        <strong id="message-title">Ready, Mangal Sir?</strong>
+        <span id="message-text">Hold → or D to accelerate. ← / A brakes; ↓ / S reverses. Press Enter or Start to begin, and V or Ride to switch vehicles.</span>
+        <button id="start" type="button">Start the ride</button>
+      </div>
+      <div class="touch-controls">
+        <button id="brake" class="pedal-button brake-pedal" type="button" aria-label="Brake">
+          <span class="pedal-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <strong>BRAKE</strong>
+        </button>
+        <button id="reverse" type="button" aria-label="Reverse">REV ↓</button>
+        <button id="gas" class="pedal-button gas-pedal" type="button" aria-label="Accelerate">
+          <span class="pedal-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <strong>GAS</strong>
+        </button>
+      </div>
+    </div>
+    <p class="help">Keyboard: <b>Enter</b> start · <b>→ / D</b> accelerate · <b>← / A / Space</b> brake · <b>↓ / S</b> reverse · <b>V</b> switch ride · <b>P</b> pause · <b>R</b> restart. Phones: hold the pedals or tap Ride.</p>
+    <footer>Single-player Christmas adventure • Runs in your browser</footer>
+  </main>
+
+  <!-- Try a second CDN if the primary Matter.js host is unavailable. -->
+  <script>
+    (() => {
+      const matterSources = [
+        "https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js",
+        "https://unpkg.com/matter-js@0.20.0/build/matter.min.js"
+      ];
+
+      function showLoadError(title, message) {
+        document.getElementById("message-title").textContent = title;
+        document.getElementById("message-text").textContent = message;
+        document.getElementById("message").classList.remove("hidden");
+        document.getElementById("start").disabled = true;
+      }
+
+      function loadMatter(index) {
+        const script = document.createElement("script");
+        script.src = matterSources[index];
+        script.onload = () => {
+          const gameScript = document.createElement("script");
+          gameScript.src = "game.js";
+          gameScript.onerror = () => showLoadError(
+            "Game code did not load",
+            "Refresh the page and try again."
+          );
+          document.body.appendChild(gameScript);
+        };
+        script.onerror = () => {
+          if (index + 1 < matterSources.length) {
+            loadMatter(index + 1);
+          } else {
+            showLoadError(
+              "Physics engine did not load",
+              "Check your internet connection, then refresh the page."
+            );
+          }
+        };
+        document.head.appendChild(script);
+      }
+
+      loadMatter(0);
+    })();
+  </script>
+</body>
+</html>

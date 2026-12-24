@@ -1,0 +1,18 @@
+MANGAL SIR'S CHRISTMAS HILL RIDE
+
+PLAY
+1. Extract all files from the ZIP.
+2. Open index.html in a current web browser.
+3. Keep an internet connection on so the game can load its physics library.
+
+CONTROLS
+- Right Arrow or D: accelerate
+- Left Arrow, A or Space: brake
+- Down Arrow or S: reverse
+- V or the Ride button: switch between the sleigh and jeep
+- P: pause
+- R: restart
+- On phones, hold the on-screen pedals
+
+SHARE
+Send the complete ZIP file so the HTML, JavaScript, styles and portrait assets stay together.
